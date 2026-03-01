@@ -65,7 +65,7 @@ export function SidebarNav() {
       <div className="mt-3 pt-2 border-t border-border">
         <p className="text-xs text-muted-foreground font-mono">
           {"last updated:"}<br />
-          {"feb 2026"}
+          {"mar. 2026"}
         </p>
       </div>
     </nav>

@@ -6,34 +6,26 @@ export type LoggedBook = {
   query: string
 }
 
+export type CurrentBook = {
+  title: string
+  author: string
+  progress: string
+}
+
 const rawBooksRead = [
   {
-    title: "the left hand of darkness",
-    author: "ursula k. le guin",
-    month: "january",
-    rating: "4.5/5",
-    query: "The Left Hand of Darkness Ursula K. Le Guin",
-  },
-  {
-    title: "never let me go",
-    author: "kazuo ishiguro",
-    month: "february",
-    rating: "5/5",
-    query: "Never Let Me Go Kazuo Ishiguro",
-  },
-  {
-    title: "circe",
-    author: "madeline miller",
-    month: "march",
+    title: "duas vidas",
+    author: "fabien toulmé",
+    month: "jan",
     rating: "4/5",
-    query: "Circe Madeline Miller",
+    query: "Duas Vidas Fabien Toulmé",
   },
   {
-    title: "the dispossessed",
-    author: "ursula k. le guin",
-    month: "april",
-    rating: "5/5",
-    query: "The Dispossessed Ursula K. Le Guin",
+    title: "a revolução chinesa",
+    author: "wladimir pomar",
+    month: "feb",
+    rating: "4/5",
+    query: "A Revolução Chinesa Wladimir Pomar",
   },
 ]
 
@@ -64,6 +56,12 @@ function parseBooks(value: unknown): LoggedBook[] {
   }
 
   return value
+}
+
+export const currentlyReading: CurrentBook = {
+  title: "intermezzo",
+  author: "sally rooney",
+  progress: "currently reading",
 }
 
 export const booksRead = parseBooks(rawBooksRead)

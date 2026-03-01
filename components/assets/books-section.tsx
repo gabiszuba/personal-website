@@ -2,7 +2,7 @@
 
 import { startTransition, useEffect, useState } from "react"
 
-import { booksRead } from "@/data/books"
+import { booksRead, currentlyReading } from "@/data/books"
 
 import { SectionShell } from "../ui/section-shell"
 
@@ -79,6 +79,9 @@ export function BooksSection() {
               <h3 className="font-mono text-xl! font-bold text-foreground">
                 yearly reading log
               </h3>
+              <p className="mt-2 text-xs font-mono text-accent">
+                {`currently reading: ${currentlyReading.title} by ${currentlyReading.author}`}
+              </p>
             </div>
             <p className="text-xs font-mono text-accent">
               {`${booksRead.length} books logged`}

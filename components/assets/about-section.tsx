@@ -27,14 +27,23 @@ export function AboutSection() {
             </Link>{" "}
             and{" "}
             <Link
-              href="https://github.com/gabszuba"
+              href="https://github.com/gabiszuba"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:opacity-80"
+              className="underline hover:opacity-80 font-medium"
             >
               GitHub
             </Link>
-            .
+            {" "} or  {" "}
+            <Link
+              href="https://github.com/gabszuba"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:opacity-60 text-sm"
+            >
+              Old GitHub
+            </Link>
+            {" "} to see my older projects.
           </p>
         </div>
       </SectionShell>
