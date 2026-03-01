@@ -1,0 +1,405 @@
+[] - adicionar ceu de acordo com o horario da pessoa
+[] - adicionar canvas
+
+
+@import 'tailwindcss';
+@custom-variant dark (&:is(.dark *));
+@font-face {
+  font-family: 'Terminus';
+  src: url('/typeface/terminus.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  --page-bg: #050505;
+  --page-bg-mid: #0d0d0d;
+  --panel-bg: #121212;
+  --panel-bg-soft: #1d1d1d;
+  --text-main: #f5f5f0;
+  --text-dim: #a6a69d;
+  --brand-main: #b2f803;
+  --brand-main-dark: #6e9f00;
+  --brand-highlight: #b2f803;
+  --brand-highlight-soft: #d6fb7e;
+  --brand-main-soft: #e6fdba;
+  --link-color: #c6d3a1;
+  --link-visited: #a8b582;
+  --link-hover: #dff5a1;
+  --ui-track: #161616;
+  --ink-dark: #000000;
+  --ink-light: #ffffff;
+  --calendar-text: #222222;
+  --calendar-active: #b2f803;
+  --radius: 0px;
+}
+
+@theme inline {
+  --font-body: 'Space Mono', monospace;
+  --font-mono: 'Terminus', monospace;
+  --color-background: var(--page-bg);
+  --color-foreground: var(--text-main);
+  --color-card: var(--panel-bg);
+  --color-primary: var(--brand-main);
+  --color-muted: var(--panel-bg-soft);
+  --color-muted-foreground: var(--text-dim);
+  --color-accent: var(--brand-highlight);
+  --color-border: var(--brand-main);
+  --color-ring: var(--brand-main);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  html,
+  body {
+    background:
+      radial-gradient(circle at top right, rgba(178, 248, 3, 0.12), transparent 28%),
+      linear-gradient(180deg, var(--page-bg) 0%, var(--page-bg-mid) 55%, #151515 100%);
+    background-attachment: fixed;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply text-foreground;
+    background-color: transparent;
+    font-size: 16px;
+    image-rendering: pixelated;
+  }
+
+  a,
+  a:any-link {
+    color: var(--link-color) !important;
+    text-decoration-color: currentColor;
+  }
+
+  a:visited {
+    color: var(--link-visited) !important;
+    text-decoration-color: currentColor;
+  }
+
+  a:hover,
+  a:active {
+    color: var(--link-hover) !important;
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Blink animation */
+@keyframes blink {
+
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.tree-glyph {
+  font-family: Arial, sans-serif;
+}
+
+.border-border {
+  border-color: var(--brand-main) !important;
+}
+
+
+/* Glow text */
+.glow-text {
+  text-shadow: 0 0 6px rgba(178, 248, 3, 0.35);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ui-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-main);
+  border: 1px solid var(--brand-main-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-highlight);
+}
+
+.cd-player-icon-button {
+  min-width: 0;
+  min-height: 31px;
+  padding: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 15px;
+}
+
+.cd-player-controls button[aria-label="Play"],
+.cd-player-controls button.play {
+  background-image: url("/icons/play.svg");
+}
+
+.cd-player-controls button[aria-label="Pause"],
+.cd-player-controls button.pause {
+  background-image: url("/icons/pause.svg");
+}
+
+.cd-player-controls button[aria-label="Stop"],
+.cd-player-controls button.stop {
+  background-image: url("/icons/stop.svg");
+}
+
+.cd-player-controls button[aria-label="Mute"],
+.cd-player-controls button.mute {
+  background-image: url("/icons/mute.svg");
+}
+
+.cd-player-controls button[aria-label="Unmute"],
+.cd-player-controls button.unmute {
+  background-image: url("/icons/unmute.svg");
+  background-size: 24px 24px;
+}
+
+.cd-player-controls button[aria-label="Mute"],
+.cd-player-controls button.mute {
+  background-size: 28px 28px;
+}
+
+.cd-player-controls button[aria-label="Previous track"],
+.cd-player-controls button.previous-track {
+  background-image: url("/icons/prev.svg");
+}
+
+.cd-player-controls button[aria-label="Rewind 15 seconds"],
+.cd-player-controls button.rewind {
+  background-image: url("/icons/-15secs.svg");
+}
+
+.cd-player-controls button[aria-label="Forward 15 seconds"],
+.cd-player-controls button.forward {
+  background-image: url("/icons/15secs.svg");
+}
+
+.cd-player-controls button[aria-label="Next track"],
+.cd-player-controls button.next-track {
+  background-image: url("/icons/next.svg");
+}
+
+@import 'tailwindcss';
+@custom-variant dark (&:is(.dark *));
+@font-face {
+  font-family: 'Terminus';
+  src: url('/typeface/terminus.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  --page-bg: #0b0710;
+  --page-bg-mid: #161020;
+  --panel-bg: #1f162c;
+  --panel-bg-soft: #2d203e;
+  --text-main: #fff2fb;
+  --text-dim: #c9b2c6;
+  --brand-main: #ff6fb5;
+  --brand-main-dark: #b33c78;
+  --brand-highlight: #ffc4e2;
+  --brand-highlight-soft: #ffd9eb;
+  --brand-main-soft: #ffd0e7;
+  --link-color: #f3b6d5;
+  --link-visited: #d79aba;
+  --link-hover: #ffd7ea;
+  --ui-track: #1a1225;
+  --ink-dark: #000000;
+  --ink-light: #ffffff;
+  --calendar-text: #222222;
+  --calendar-active: #b2f803;
+  --radius: 0px;
+}
+
+@theme inline {
+  --font-body: 'Space Mono', monospace;
+  --font-mono: 'Terminus', monospace;
+  --color-background: var(--page-bg);
+  --color-foreground: var(--text-main);
+  --color-card: var(--panel-bg);
+  --color-primary: var(--brand-main);
+  --color-muted: var(--panel-bg-soft);
+  --color-muted-foreground: var(--text-dim);
+  --color-accent: var(--brand-highlight);
+  --color-border: var(--brand-main);
+  --color-ring: var(--brand-main);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  html,
+  body {
+    background:
+      radial-gradient(circle at top right, rgba(255, 111, 181, 0.14), transparent 30%),
+      linear-gradient(180deg, var(--page-bg) 0%, var(--page-bg-mid) 55%, #22162f 100%);
+    background-attachment: fixed;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply text-foreground;
+    background-color: transparent;
+    font-size: 16px;
+    image-rendering: pixelated;
+  }
+
+  a,
+  a:any-link {
+    color: var(--link-color) !important;
+    text-decoration-color: currentColor;
+  }
+
+  a:visited {
+    color: var(--link-visited) !important;
+    text-decoration-color: currentColor;
+  }
+
+  a:hover,
+  a:active {
+    color: var(--link-hover) !important;
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Blink animation */
+@keyframes blink {
+
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.tree-glyph {
+  font-family: Arial, sans-serif;
+}
+
+.border-border {
+  border-color: var(--brand-main) !important;
+}
+
+
+/* Glow text */
+.glow-text {
+  text-shadow: 0 0 8px rgba(255, 111, 181, 0.32);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ui-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-main);
+  border: 1px solid var(--brand-main-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-highlight);
+}
+
+.cd-player-icon-button {
+  min-width: 0;
+  min-height: 31px;
+  padding: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 15px;
+}
+
+.cd-player-controls button[aria-label="Play"],
+.cd-player-controls button.play {
+  background-image: url("/icons/play.svg");
+}
+
+.cd-player-controls button[aria-label="Pause"],
+.cd-player-controls button.pause {
+  background-image: url("/icons/pause.svg");
+}
+
+.cd-player-controls button[aria-label="Stop"],
+.cd-player-controls button.stop {
+  background-image: url("/icons/stop.svg");
+}
+
+.cd-player-controls button[aria-label="Mute"],
+.cd-player-controls button.mute {
+  background-image: url("/icons/mute.svg");
+}
+
+.cd-player-controls button[aria-label="Unmute"],
+.cd-player-controls button.unmute {
+  background-image: url("/icons/unmute.svg");
+  background-size: 24px 24px;
+}
+
+.cd-player-controls button[aria-label="Mute"],
+.cd-player-controls button.mute {
+  background-size: 28px 28px;
+}
+
+.cd-player-controls button[aria-label="Previous track"],
+.cd-player-controls button.previous-track {
+  background-image: url("/icons/prev.svg");
+}
+
+.cd-player-controls button[aria-label="Rewind 15 seconds"],
+.cd-player-controls button.rewind {
+  background-image: url("/icons/-15secs.svg");
+}
+
+.cd-player-controls button[aria-label="Forward 15 seconds"],
+.cd-player-controls button.forward {
+  background-image: url("/icons/15secs.svg");
+}
+
+.cd-player-controls button[aria-label="Next track"],
+.cd-player-controls button.next-track {
+  background-image: url("/icons/next.svg");
+}
